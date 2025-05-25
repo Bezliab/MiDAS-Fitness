@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MIDAS_Fitness.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250522153637_CreatePersonalDetailsTable")]
-    partial class CreatePersonalDetailsTable
+    [Migration("20250525024916_UpdatePersonalDetailsSchema")]
+    partial class UpdatePersonalDetailsSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -66,7 +66,8 @@ namespace MIDAS_Fitness.Migrations
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("PostalCode")
                         .IsRequired()
@@ -74,8 +75,8 @@ namespace MIDAS_Fitness.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("ProfilePhotoPath")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");

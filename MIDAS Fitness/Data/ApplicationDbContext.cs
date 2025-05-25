@@ -37,7 +37,8 @@ namespace MIDAS_Fitness.Data
 
             modelBuilder.Entity<PersonalDetails>()
                 .Property(p => p.PasswordHash)
-                .IsRequired();
+                .IsRequired()
+                .HasMaxLength(500); // Increased length for hashed passwords
 
             modelBuilder.Entity<PersonalDetails>()
                 .Property(p => p.CellPhone)
@@ -59,7 +60,18 @@ namespace MIDAS_Fitness.Data
                 .IsRequired()
                 .HasMaxLength(20);
 
-         
+            modelBuilder.Entity<PersonalDetails>()
+                .Property(p => p.ProfilePhotoPath)
+                .IsRequired(false)
+                .HasMaxLength(255);
+
+            modelBuilder.Entity<PersonalDetails>()
+                .Property(p => p.DateOfBirth)
+                .HasColumnType("datetime2");
+
+            modelBuilder.Entity<PersonalDetails>()
+                .Property(p => p.StartDate)
+                .HasColumnType("datetime2");
         }
     }
 }

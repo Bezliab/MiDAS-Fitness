@@ -41,9 +41,24 @@
         </div>
     }
 
+    <!-- **ADDED: Display validation errors** -->
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6 w-full max-w-4xl" role="alert">
+            <strong class="font-bold">Please fix the following errors:</strong>
+            <ul class="mt-2">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>• @error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
     <h1 class="text-3xl font-bold text-center mb-8">Your Personal Details</h1>
 
     <form asp-action="Details" asp-controller="Membership" asp-route-id="@ViewBag.OfferId" method="post" enctype="multipart/form-data" class="w-full max-w-4xl mx-auto">
+
         <div class="grid grid-cols-1 md:grid-cols-[250px_1fr] items-center gap-4">
             <label asp-for="FirstName" class="font-medium text-right">
                 First Name <span class="text-red-500">*</span>
@@ -58,7 +73,7 @@
             <label asp-for="DateOfBirth" class="font-medium text-right">
                 Date of Birth <span class="text-red-500">*</span>
             </label>
-            <input asp-for="DateOfBirth" type="date" class="border rounded px-3 py-2 w-full" placeholder="mm-dd-yyyy" required />
+            <input asp-for="DateOfBirth" type="date" class="border rounded px-3 py-2 w-full" required />
 
             <label asp-for="Email" class="font-medium text-right">
                 Email <span class="text-red-500">*</span>
@@ -73,7 +88,8 @@
             <label for="confirmPassword" class="font-medium text-right">
                 Confirm Password <span class="text-red-500">*</span>
             </label>
-            <input name="confirmPassword" type="password" class="border rounded px-3 py-2 w-full" placeholder="Password" required />
+            <!-- **ADDED: id attribute for proper binding** -->
+            <input name="confirmPassword" id="confirmPassword" type="password" class="border rounded px-3 py-2 w-full" placeholder="Confirm Password" required />
 
             <label asp-for="CellPhone" class="font-medium text-right">
                 Cell Phone <span class="text-red-500">*</span>
@@ -143,7 +159,6 @@
                 <div class="font-medium">Membership Start Date</div>
                 <div>@DateTime.Now.ToString("MMMM dd yyyy")</div>
 
-
                 <div class="font-medium">Transaction fees may apply</div>
                 <div></div>
             </div>
@@ -164,7 +179,7 @@
         <div class="bg-white rounded-lg p-6 max-w-md w-full">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-xl font-bold">Take Profile Photo</h3>
-                <button onclick="closeCamera()" class="text-gray-500 hover:text-gray-700">
+                <button type="button" onclick="closeCamera()" class="text-gray-500 hover:text-gray-700">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -173,7 +188,7 @@
 
             <div id="cameraContainer" class="relative">
                 <video id="video" class="w-full h-auto rounded-md" autoplay playsinline></video>
-                <button id="captureBtn" onclick="takePhoto()" class="mt-4 w-full bg-black text-white py-2 rounded font-medium">
+                <button type="button" id="captureBtn" onclick="takePhoto()" class="mt-4 w-full bg-black text-white py-2 rounded font-medium">
                     Capture
                 </button>
             </div>
@@ -181,13 +196,13 @@
             <div id="previewContainer" class="relative hidden">
                 <img id="preview" src="/placeholder.svg" alt="Captured" class="w-full h-auto rounded-md" />
                 <div class="flex justify-center gap-4 mt-4">
-                    <button onclick="undoPhoto()" class="border border-gray-300 rounded px-4 py-2 flex items-center gap-2">
+                    <button type="button" onclick="undoPhoto()" class="border border-gray-300 rounded px-4 py-2 flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                         Undo
                     </button>
-                    <button onclick="confirmPhoto()" class="bg-black text-white rounded px-4 py-2 flex items-center gap-2">
+                    <button type="button" onclick="confirmPhoto()" class="bg-black text-white rounded px-4 py-2 flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                         </svg>

@@ -50,8 +50,7 @@ namespace MIDAS_Fitness.Models
         [Display(Name = "Organize Payment in Facility")]
         public bool OrganizePaymentInFacility { get; set; }
 
-        public string ProfilePhotoPath { get; set; }
-
-    
+        // **FIXED: Removed Required attribute from ProfilePhotoPath**
+        public string? ProfilePhotoPath { get; set; }
     }
 }
