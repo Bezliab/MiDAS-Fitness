@@ -102,37 +102,30 @@ namespace MIDAS_Fitness.Controllers
 
 
 
-        public IActionResult Terms(int id, int userId)
+        public IActionResult Terms()
         {
-            var offer = GetOffers().FirstOrDefault(o => o.Id == id);
-            if (offer == null) return NotFound();
+            // Load all membership offers to display in the view
+            var offers = GetOffers();
 
-            var user = _context.PersonalDetails.Find(userId);
-            if (user == null) return NotFound();
-
-            ViewBag.OfferId = id;
-            ViewBag.UserId = userId;
-            ViewData["Offer"] = offer;
-            ViewData["User"] = user;
+            // Pass the offers to the view
+            ViewData["Offers"] = offers;
 
             return View();
         }
 
-
         [HttpPost]
-        public IActionResult AcceptTerms(int id, int userId, bool acceptTerms)
+        public IActionResult AcceptTerms(bool acceptTerms)
         {
             if (!acceptTerms)
             {
                 TempData["ErrorMessage"] = "You must accept the terms and conditions to continue.";
-                return RedirectToAction("Terms", new { id = id, userId = userId });
+                return RedirectToAction("Terms");
             }
 
-            // Redirect to payment
-            return RedirectToAction("Payment", new { id = id, userId = userId });
-            Console.WriteLine($"Loading Terms with id: {id}, userId: {userId}");
-
+            // Redirect to payment or another page
+            return RedirectToAction("Payment");
         }
+
 
         public IActionResult Payment(int id, int userId)
         {
