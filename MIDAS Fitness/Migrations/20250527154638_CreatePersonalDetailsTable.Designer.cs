@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MIDAS_Fitness.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250525024916_UpdatePersonalDetailsSchema")]
-    partial class UpdatePersonalDetailsSchema
+    [Migration("20250527154638_CreatePersonalDetailsTable")]
+    partial class CreatePersonalDetailsTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

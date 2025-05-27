@@ -1,6 +1,7 @@
 ﻿@{
     ViewData["Title"] = "Terms & Conditions";
-    var offers = ViewData["Offers"] as List<MIDAS_Fitness.Models.MembershipOffer>;
+    var offer = ViewData["Offer"] as MembershipOffer;
+    var user = ViewData["User"] as PersonalDetails;
 }
 
 <div class="flex flex-col items-center py-10 w-full">
@@ -32,46 +33,88 @@
         </div>
     </div>
 
-    <h1 class="text-3xl font-bold text-center mb-8">Terms & Conditions</h1>
+    <h1 class="text-3xl font-bold text-center mb-8">Terms & Conditions - @offer.Title</h1>
 
     <div class="w-full max-w-4xl mx-auto">
         <div class="bg-white rounded-lg shadow-md p-6 mb-8">
-            <h2 class="text-xl font-semibold mb-4">Membership Terms & Conditions</h2>
+            <h2 class="text-xl font-semibold mb-4">Membership Terms & Conditions for @offer.Title</h2>
 
             <div class="h-96 overflow-y-auto border border-gray-300 rounded p-4 mb-6">
-                <h3 class="font-bold mb-2">1. MEMBERSHIP TERMS</h3>
-                <p class="mb-4">This Membership Agreement (the "Agreement") is entered into between MiDAS Fitness ("the Gym") and all members ("Members"). By signing this Agreement, Members agree to be bound by the terms and conditions set forth herein.</p>
+                <h3 class="font-bold mb-2">1. MEMBERSHIP DETAILS</h3>
+                <p class="mb-4">
+                    This agreement is for a @offer.Duration membership at MiDAS Fitness @offer.Location location.
+                    Total cost: ₦@offer.FullCost.ToString("N2")
+                    Sign-up fee: ₦@offer.SignupFee.ToString("N2")
+                </p>
 
-                <h3 class="font-bold mb-2">2. MEMBERSHIP OFFERS</h3>
-                <ul class="mb-4">
-                    @foreach (var offer in offers)
+                <h3 class="font-bold mb-2">2. LOCATION ACCESS</h3>
+                <p class="mb-4">
+                    @if (offer.Location == "All Branches")
                     {
-                        <li class="mb-2">
-                            <strong>@offer.Title:</strong> @offer.Duration - ₦@offer.FullCost.ToString("N2") (Signup Fee: ₦@offer.SignupFee.ToString("N2"))
-                        </li>
+                        <text>This membership grants you access to all MiDAS Fitness locations.</text>
                     }
-                </ul>
+                    else
+                    {
+                        <text>This membership is specific to the @offer.Location branch only.</text>
+                    }
+                </p>
 
-                <h3 class="font-bold mb-2">3. FEES AND PAYMENTS</h3>
-                <p class="mb-4">Members agree to pay the membership fees as outlined in the selected membership plan. A signup fee is due at the time of registration. The total cost of the membership is as specified in the selected plan.</p>
+                @* Add specific terms based on membership duration *@
+                <h3 class="font-bold mb-2">3. DURATION AND COMMITMENT</h3>
+                <p class="mb-4">
+                    @switch (offer.Duration)
+                    {
+                        case "12 months access":
+                            <text>
+                                - 12-month commitment required
+                                - 60-day cancellation notice required
+                                - Includes 2 free personal training sessions
+                                - Access to premium classes
+                            </text>
+                            break;
+                        case "6 months access":
+                            <text>
+                                - 6-month commitment required
+                                - 30-day cancellation notice required
+                                - Includes 1 free personal training session
+                            </text>
+                            break;
+                        case "3 months access":
+                            <text>
+                                - 3-month commitment required
+                                - 15-day cancellation notice required
+                            </text>
+                            break;
+                        default:
+                            <text>
+                                - Month-to-month commitment
+                                - 7-day cancellation notice required
+                            </text>
+                            break;
+                    }
+                </p>
 
-                <h3 class="font-bold mb-2">4. FACILITY RULES</h3>
-                <p class="mb-4">Members agree to abide by all rules and regulations of the Gym, which may be posted at the Gym, on the Gym's website, or otherwise communicated to Members. The Gym reserves the right to modify the rules and regulations at any time without notice.</p>
+                <!-- Standard Terms -->
+                <h3 class="font-bold mb-2">4. GENERAL TERMS</h3>
+                <p class="mb-4">
+                    - Members must be 18 years or older
+                    - Membership is non-transferable
+                    - MiDAS Fitness reserves the right to modify facility hours
+                    - Members must comply with gym rules and regulations
+                </p>
 
-                <h3 class="font-bold mb-2">5. LIABILITY WAIVER</h3>
-                <p class="mb-4">Members acknowledge that the use of the Gym's facilities, equipment, services, and programs involves an inherent risk of personal injury. Members voluntarily agree to assume all risks of personal injury and waive any and all claims or causes of action against the Gym arising out of negligence of the Gym, its employees, or agents.</p>
-
-                <h3 class="font-bold mb-2">6. TERMINATION</h3>
-                <p class="mb-4">The Gym reserves the right to terminate this Agreement and Members' access to the Gym's facilities for violation of any of the Gym's rules and regulations or for conduct the Gym determines to be improper or contrary to the best interests of the Gym.</p>
-
-                <h3 class="font-bold mb-2">7. PERSONAL INFORMATION</h3>
-                <p class="mb-4">Members agree that the Gym may collect and use personal information provided by Members for the purpose of administering the membership and communicating with Members about the Gym's services and promotions.</p>
-
-                <h3 class="font-bold mb-2">8. GOVERNING LAW</h3>
-                <p class="mb-4">This Agreement shall be governed by and construed in accordance with the laws of the jurisdiction in which the Gym is located.</p>
+                <h3 class="font-bold mb-2">5. PAYMENT TERMS</h3>
+                <p class="mb-4">
+                    - Initial payment includes sign-up fee of ₦@offer.SignupFee.ToString("N2")
+                    - Monthly payments of ₦@((offer.FullCost - offer.SignupFee) / int.Parse(offer.Duration.Split(' ')[0])).ToString("N2")
+                    - Late payment fees may apply
+                </p>
             </div>
 
             <form asp-action="AcceptTerms" asp-controller="Membership" method="post">
+                <input type="hidden" name="id" value="@ViewBag.OfferId" />
+                <input type="hidden" name="userId" value="@ViewBag.UserId" />
+                
                 <div class="flex items-start mb-6">
                     <div class="flex items-center h-5">
                         <input id="acceptTerms" name="acceptTerms" type="checkbox" class="w-4 h-4 border border-gray-300 rounded" required>
@@ -82,7 +125,8 @@
                 </div>
 
                 <div class="flex justify-between gap-4">
-                    <a href="@Url.Action("Index", "Membership")" class="px-6 py-2 border border-gray-300 rounded font-medium text-gray-700 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors">
+                    <a href="@Url.Action("Details", "Membership", new { id = ViewBag.OfferId })"
+                       class="px-6 py-2 border border-gray-300 rounded font-medium text-gray-700 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors">
                         Back
                     </a>
                     <button type="submit" class="px-6 py-2 bg-black text-white rounded font-medium">

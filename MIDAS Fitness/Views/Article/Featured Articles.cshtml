@@ -1,4 +1,4 @@
-﻿@model IEnumerable<MIDAS_Fitness.Models.BlogPost>
+﻿@model IEnumerable<MIDAS_Fitness.Models.Article>
 @{
     ViewData["Title"] = "Featured Articles - MIDAS Fitness Blog";
 }
@@ -29,26 +29,26 @@
     <div class="bg-white shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex space-x-8 overflow-x-auto py-4 no-scrollbar">
-                <a href="@Url.Action("Index", "Blog")" class="text-gray-600 hover:text-red-600 font-medium whitespace-nowrap">
+                <a href="@Url.Action("Index", "Article")" class="text-gray-600 hover:text-red-600 font-medium whitespace-nowrap">
                     All Posts
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Workouts" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Workouts" })"
                    class="text-gray-600 hover:text-red-600 font-medium whitespace-nowrap">
                     Workouts
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Nutrition" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Nutrition" })"
                    class="text-gray-600 hover:text-red-600 font-medium whitespace-nowrap">
                     Nutrition
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Recovery" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Recovery" })"
                    class="text-gray-600 hover:text-red-600 font-medium whitespace-nowrap">
                     Recovery
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Motivation" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Motivation" })"
                    class="text-red-600 hover:text-red-800 font-medium whitespace-nowrap">
                     Motivation
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Success Stories" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Success Stories" })"
                    class="text-gray-600 hover:text-red-600 font-medium whitespace-nowrap">
                     Success Stories
                 </a>
@@ -65,7 +65,7 @@
             <div class="mb-12">
                 <div class="bg-white rounded-xl shadow-md overflow-hidden">
                     <div class="relative">
-                        <img src="@(string.IsNullOrEmpty(featuredPost.ImageUrl) ? "/images/" : featuredPost.ImageUrl)"
+                        <img src="@(string.IsNullOrEmpty(featuredPost.ImageUrl) ? "/images/blog/default.jpg" : featuredPost.ImageUrl)"
                              alt="@featuredPost.Title"
                              class="w-full h-96 object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
@@ -94,7 +94,7 @@
                                     </div>
                                 </div>
                                 <div class="ml-auto">
-                                    <a href="@Url.Action("Detail", "Blog", new { id = featuredPost.Id })"
+                                    <a href="@Url.Action("Detail", "Article", new { id = featuredPost.Id })"
                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
                                         Read Article
                                     </a>
@@ -133,7 +133,7 @@
                                                     @post.FormattedDate
                                                 </time>
                                             </div>
-                                            <a href="@Url.Action("Detail", "Blog", new { id = post.Id })" class="block mt-2">
+                                            <a href="@Url.Action("Detail", "Article", new { id = post.Id })" class="block mt-2">
                                                 <h3 class="text-xl font-semibold text-gray-900 hover:text-red-600 line-clamp-1">
                                                     @post.Title
                                                 </h3>
@@ -155,7 +155,7 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <a href="@Url.Action("Detail", "Blog", new { id = post.Id })"
+                                            <a href="@Url.Action("Detail", "Article", new { id = post.Id })"
                                                class="inline-flex items-center text-sm font-medium text-red-600 hover:text-red-500">
                                                 Read article
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -174,37 +174,37 @@
                 <div class="bg-white rounded-xl shadow-md p-6 mt-8">
                     <h2 class="text-xl font-bold text-gray-900 mb-4">Trending Topics</h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                        <a href="@Url.Action("Category", "Blog", new { category = "Workouts" })"
+                        <a href="@Url.Action("Category", "Article", new { category = "Workouts" })"
                            class="group relative rounded-lg overflow-hidden bg-gray-800 h-32 flex items-center justify-center">
                             <div class="absolute inset-0 opacity-60 group-hover:opacity-80 transition-opacity duration-300"
                                  style="background-image: url('/images/blog/default.jpg'); background-size: cover; background-position: center;"></div>
                             <h3 class="relative text-lg font-bold text-white">Workouts</h3>
                         </a>
-                        <a href="@Url.Action("Category", "Blog", new { category = "Nutrition" })"
+                        <a href="@Url.Action("Category", "Article", new { category = "Nutrition" })"
                            class="group relative rounded-lg overflow-hidden bg-gray-800 h-32 flex items-center justify-center">
                             <div class="absolute inset-0 opacity-60 group-hover:opacity-80 transition-opacity duration-300"
                                  style="background-image: url('/images/blog/default.jpg'); background-size: cover; background-position: center;"></div>
                             <h3 class="relative text-lg font-bold text-white">Nutrition</h3>
                         </a>
-                        <a href="@Url.Action("Category", "Blog", new { category = "Recovery" })"
+                        <a href="@Url.Action("Category", "Article", new { category = "Recovery" })"
                            class="group relative rounded-lg overflow-hidden bg-gray-800 h-32 flex items-center justify-center">
                             <div class="absolute inset-0 opacity-60 group-hover:opacity-80 transition-opacity duration-300"
                                  style="background-image: url('/images/blog/default.jpg'); background-size: cover; background-position: center;"></div>
                             <h3 class="relative text-lg font-bold text-white">Recovery</h3>
                         </a>
-                        <a href="@Url.Action("Category", "Blog", new { category = "Motivation" })"
+                        <a href="@Url.Action("Category", "Article", new { category = "Motivation" })"
                            class="group relative rounded-lg overflow-hidden bg-red-800 h-32 flex items-center justify-center">
                             <div class="absolute inset-0 opacity-60 group-hover:opacity-80 transition-opacity duration-300"
                                  style="background-image: url('/images/blog/default.jpg'); background-size: cover; background-position: center;"></div>
                             <h3 class="relative text-lg font-bold text-white">Motivation</h3>
                         </a>
-                        <a href="@Url.Action("Category", "Blog", new { category = "Success Stories" })"
+                        <a href="@Url.Action("Category", "Article", new { category = "Success Stories" })"
                            class="group relative rounded-lg overflow-hidden bg-gray-800 h-32 flex items-center justify-center">
                             <div class="absolute inset-0 opacity-60 group-hover:opacity-80 transition-opacity duration-300"
                                  style="background-image: url('/images/blog/default.jpg'); background-size: cover; background-position: center;"></div>
                             <h3 class="relative text-lg font-bold text-white">Success Stories</h3>
                         </a>
-                        <a href="@Url.Action("Index", "Blog")"
+                        <a href="@Url.Action("Index", "Article")"
                            class="group relative rounded-lg overflow-hidden bg-gray-800 h-32 flex items-center justify-center">
                             <div class="absolute inset-0 opacity-60 group-hover:opacity-80 transition-opacity duration-300"
                                  style="background-image: url('/images/blog/default.jpg'); background-size: cover; background-position: center;"></div>
@@ -225,7 +225,7 @@
                         @foreach (var post in Model.Skip(5).Take(4))
                         {
                             <div class="p-4 hover:bg-gray-50">
-                                <a href="@Url.Action("Detail", "Blog", new { id = post.Id })" class="flex items-start space-x-4">
+                                <a href="@Url.Action("Detail", "Article", new { id = post.Id })" class="flex items-start space-x-4">
                                     <div class="flex-shrink-0">
                                         <img src="@(string.IsNullOrEmpty(post.ImageUrl) ? "/images/blog/default.jpg" : post.ImageUrl)"
                                              alt="@post.Title"
@@ -244,7 +244,7 @@
                         }
                     </div>
                     <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
-                        <a href="@Url.Action("Index", "Blog")" class="text-sm font-medium text-red-600 hover:text-red-500">
+                        <a href="@Url.Action("Index", "Article")" class="text-sm font-medium text-red-600 hover:text-red-500">
                             View all posts →
                         </a>
                     </div>
@@ -258,35 +258,35 @@
                     <div class="p-6">
                         <ul class="space-y-3">
                             <li>
-                                <a href="@Url.Action("Category", "Blog", new { category = "Workouts" })"
+                                <a href="@Url.Action("Category", "Article", new { category = "Workouts" })"
                                    class="flex justify-between items-center text-gray-700 hover:text-red-600">
                                     <span>Workouts</span>
                                     <span class="bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-0.5 rounded-full">12</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="@Url.Action("Category", "Blog", new { category = "Nutrition" })"
+                                <a href="@Url.Action("Category", "Article", new { category = "Nutrition" })"
                                    class="flex justify-between items-center text-gray-700 hover:text-red-600">
                                     <span>Nutrition</span>
                                     <span class="bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-0.5 rounded-full">8</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="@Url.Action("Category", "Blog", new { category = "Recovery" })"
+                                <a href="@Url.Action("Category", "Article", new { category = "Recovery" })"
                                    class="flex justify-between items-center text-gray-700 hover:text-red-600">
                                     <span>Recovery</span>
                                     <span class="bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-0.5 rounded-full">5</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="@Url.Action("Category", "Blog", new { category = "Motivation" })"
+                                <a href="@Url.Action("Category", "Article", new { category = "Motivation" })"
                                    class="flex justify-between items-center text-gray-700 hover:text-red-600">
                                     <span>Motivation</span>
                                     <span class="bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-0.5 rounded-full">7</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="@Url.Action("Category", "Blog", new { category = "Success Stories" })"
+                                <a href="@Url.Action("Category", "Article", new { category = "Success Stories" })"
                                    class="flex justify-between items-center text-gray-700 hover:text-red-600">
                                     <span>Success Stories</span>
                                     <span class="bg-gray-100 text-gray-600 text-xs font-medium px-2.5 py-0.5 rounded-full">4</span>

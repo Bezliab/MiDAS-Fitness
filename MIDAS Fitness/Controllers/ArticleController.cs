@@ -3,12 +3,12 @@ using MIDAS_Fitness.Models;
 
 namespace MIDAS_Fitness.Controllers
 {
-    public class BlogController : Controller
+    public class ArticleController : Controller
     {
         // Sample blog data (in a real application, this would come from a database)
-        private static List<BlogPost> _blogPosts = new List<BlogPost>
+        private static List<Article> _blogPosts = new List<Article>
         {
-            new BlogPost
+            new Article
             {
                 Id = 1,
                 Title = "10 Effective Workout Routines for Beginners",
@@ -21,7 +21,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Beginners", "Workout Routines", "Fitness Tips" },
                 ViewCount = 1250
             },
-            new BlogPost
+            new Article
             {
                 Id = 2,
                 Title = "Nutrition Fundamentals: Fueling Your Fitness Journey",
@@ -34,7 +34,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Nutrition", "Meal Planning", "Macronutrients" },
                 ViewCount = 980
             },
-            new BlogPost
+            new Article
             {
                 Id = 3,
                 Title = "The Science of Recovery: Why Rest Days Matter",
@@ -47,7 +47,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Recovery", "Rest Days", "Sleep", "Overtraining" },
                 ViewCount = 1450
             },
-            new BlogPost
+            new Article
             {
                 Id = 4,
                 Title = "Finding Your 'Why': The Key to Fitness Motivation",
@@ -60,7 +60,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Motivation", "Goals", "Mindset", "Consistency" },
                 ViewCount = 2100
             },
-            new BlogPost
+            new Article
             {
                 Id = 5,
                 Title = "From Couch to Marathon: Maria's Transformation Story",
@@ -73,7 +73,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Success Story", "Running", "Transformation", "Marathon" },
                 ViewCount = 1850
             },
-            new BlogPost
+            new Article
             {
                 Id = 6,
                 Title = "5 Common Weightlifting Mistakes and How to Fix Them",
@@ -86,7 +86,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Weightlifting", "Form", "Technique", "Strength Training" },
                 ViewCount = 1320
             },
-            new BlogPost
+            new Article
             {
                 Id = 7,
                 Title = "The Ultimate Guide to Post-Workout Nutrition",
@@ -99,7 +99,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Nutrition", "Recovery", "Protein", "Post-Workout" },
                 ViewCount = 1680
             },
-            new BlogPost
+            new Article
             {
                 Id = 8,
                 Title = "Mobility vs. Flexibility: Understanding the Difference",
@@ -112,7 +112,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Mobility", "Flexibility", "Stretching", "Movement" },
                 ViewCount = 890
             },
-            new BlogPost
+            new Article
             {
                 Id = 9,
                 Title = "How John Transformed His Health After a Diabetes Diagnosis",
@@ -125,7 +125,7 @@ namespace MIDAS_Fitness.Controllers
                 Tags = new List<string> { "Success Story", "Diabetes", "Weight Loss", "Health Transformation" },
                 ViewCount = 2250
             },
-            new BlogPost
+            new Article
             {
                 Id = 10,
                 Title = "The Mental Game: Psychological Strategies for Fitness Success",

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<MIDAS_Fitness.Models.BlogPost>
+﻿@model IEnumerable<MIDAS_Fitness.Models.Article>
 @{
     ViewData["Title"] = $"{ViewBag.CategoryName} - MIDAS Fitness Blog";
 }
@@ -29,26 +29,26 @@
     <div class="bg-white shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex space-x-8 overflow-x-auto py-4 no-scrollbar">
-                <a href="@Url.Action("Index", "Blog")" class="text-gray-600 hover:text-red-600 font-medium whitespace-nowrap">
+                <a href="@Url.Action("Index", "Article")" class="text-gray-600 hover:text-red-600 font-medium whitespace-nowrap">
                     All Posts
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Workouts" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Workouts" })"
                    class="@(ViewBag.CategoryName == "Workouts" ? "text-red-600" : "text-gray-600 hover:text-red-600") font-medium whitespace-nowrap">
                     Workouts
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Nutrition" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Nutrition" })"
                    class="@(ViewBag.CategoryName == "Nutrition" ? "text-red-600" : "text-gray-600 hover:text-red-600") font-medium whitespace-nowrap">
                     Nutrition
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Recovery" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Recovery" })"
                    class="@(ViewBag.CategoryName == "Recovery" ? "text-red-600" : "text-gray-600 hover:text-red-600") font-medium whitespace-nowrap">
                     Recovery
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Motivation" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Motivation" })"
                    class="@(ViewBag.CategoryName == "Motivation" ? "text-red-600" : "text-gray-600 hover:text-red-600") font-medium whitespace-nowrap">
                     Motivation
                 </a>
-                <a href="@Url.Action("Category", "Blog", new { category = "Success Stories" })"
+                <a href="@Url.Action("Category", "Article", new { category = "Success Stories" })"
                    class="@(ViewBag.CategoryName == "Success Stories" ? "text-red-600" : "text-gray-600 hover:text-red-600") font-medium whitespace-nowrap">
                     Success Stories
                 </a>
@@ -64,7 +64,7 @@
                 <h2 class="text-2xl font-semibold text-gray-900">No posts found in this category</h2>
                 <p class="mt-4 text-gray-500">Check back later for new content or explore other categories.</p>
                 <div class="mt-8">
-                    <a href="@Url.Action("Index", "Blog")"
+                    <a href="@Url.Action("Index", "Article")"
                        class="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
                         Back to All Posts
                     </a>
@@ -78,7 +78,7 @@
                 {
                     <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
                         <div class="flex-shrink-0">
-                            <img src="@(string.IsNullOrEmpty(post.ImageUrl) ? "C:\\Users\\Ireoluwa\\Source\\Repos\\MIDAS-Fitness\\MIDAS Fitness\\wwwroot\\images\\beginner-workout.jpg" : post.ImageUrl)"
+                            <img src="@(string.IsNullOrEmpty(post.ImageUrl) ? "/images/blog/default.jpg" : post.ImageUrl)"
                                  alt="@post.Title"
                                  class="h-48 w-full object-cover" />
                         </div>
@@ -87,7 +87,7 @@
                                 <p class="text-sm font-medium text-red-600">
                                     @post.Category
                                 </p>
-                                <a href="@Url.Action("Detail", "Blog", new { id = post.Id })" class="block mt-2">
+                                <a href="@Url.Action("Detail", "Article", new { id = post.Id })" class="block mt-2">
                                     <p class="text-xl font-semibold text-gray-900 hover:text-red-600">
                                         @post.Title
                                     </p>

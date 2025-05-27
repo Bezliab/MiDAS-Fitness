@@ -44,8 +44,14 @@ namespace MIDAS_Fitness.Controllers
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> Details(int id, PersonalDetails model, IFormFile profilePhoto, string photoData)
+        public async Task<IActionResult> Details(int id, PersonalDetails model, IFormFile? profilePhoto, string? photoData)
         {
+            // Remove profilePhoto validation from ModelState if we have photoData
+            if (!string.IsNullOrEmpty(photoData))
+            {
+                ModelState.Remove("profilePhoto");
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(model);
@@ -87,9 +93,8 @@ namespace MIDAS_Fitness.Controllers
                 _context.PersonalDetails.Add(model);
                 await _context.SaveChangesAsync();
 
-                TempData["SuccessMessage"] = "Your details have been saved successfully!";
-                return RedirectToAction("Terms", new { id = ViewBag.OfferId, userId = model.Id });
-
+                // Fix: Pass both id and userId as route values
+                return RedirectToAction("Terms", new { id = id, userId = model.Id });
             }
             catch (Exception ex)
             {
@@ -102,28 +107,33 @@ namespace MIDAS_Fitness.Controllers
 
 
 
-        public IActionResult Terms()
+        public IActionResult Terms(int id, int userId)
         {
-            // Load all membership offers to display in the view
-            var offers = GetOffers();
+            var offer = GetOffers().FirstOrDefault(o => o.Id == id);
+            if (offer == null) return NotFound();
 
-            // Pass the offers to the view
-            ViewData["Offers"] = offers;
+            var user = _context.PersonalDetails.Find(userId);
+            if (user == null) return NotFound();
+
+            ViewData["Offer"] = offer;
+            ViewData["User"] = user;
+            ViewBag.OfferId = id;
+            ViewBag.UserId = userId;
 
             return View();
         }
 
         [HttpPost]
-        public IActionResult AcceptTerms(bool acceptTerms)
+        public IActionResult AcceptTerms(int id, int userId, bool acceptTerms)
         {
             if (!acceptTerms)
             {
                 TempData["ErrorMessage"] = "You must accept the terms and conditions to continue.";
-                return RedirectToAction("Terms");
+                return RedirectToAction("Terms", new { id = id, userId = userId });
             }
 
-            // Redirect to payment or another page
-            return RedirectToAction("Payment");
+            // Redirect to payment with both id and userId
+            return RedirectToAction("Payment", new { id = id, userId = userId });
         }
 
 

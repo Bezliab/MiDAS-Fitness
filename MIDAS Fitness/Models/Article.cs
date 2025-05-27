@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace MIDAS_Fitness.Models
 {
-    public class BlogPost
+    public class Article
     {
-        public BlogPost()
+        public Article()
         {
             // Initialize collections to prevent null reference exceptions
             Tags = new List<string>();
