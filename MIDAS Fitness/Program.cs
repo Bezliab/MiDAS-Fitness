@@ -28,7 +28,13 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapControllerRoute(
+    name: "membership",
+    pattern: "Membership/{action}/{id}/{userId?}",
+    defaults: new { controller = "Membership" });
+
+app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}/{userId?}");
+
 
 app.Run();

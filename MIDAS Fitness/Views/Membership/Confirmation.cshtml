@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Membership Confirmation";
+    var offer = ViewData["Offer"] as MIDAS_Fitness.Models.MembershipOffer;
+    var user = ViewData["User"] as MIDAS_Fitness.Models.PersonalDetails;
+}
+
+<div class="flex flex-col items-center py-10 w-full">
+    <img src="~/images/gym logo.png" alt="MiDAS Fitness" class="w-48 h-48 object-contain mb-8" />
+
+    <!-- Progress Steps -->
+    <div class="flex items-center justify-center mb-10 w-full max-w-4xl">
+        <div class="flex-1 flex items-center">
+            <div class="border border-gray-300 px-6 py-3 rounded-lg font-semibold text-gray-700 bg-white">Membership</div>
+            <div class="flex-1 h-px bg-gray-300"></div>
+        </div>
+        <div class="flex-1 flex items-center">
+            <div class="border border-gray-300 px-6 py-3 rounded-lg font-semibold text-gray-700 bg-white">Details</div>
+            <div class="flex-1 h-px bg-gray-300"></div>
+        </div>
+        <div class="flex-1 flex items-center">
+            <div class="border border-gray-300 px-6 py-3 rounded-lg font-semibold text-gray-700 bg-white flex flex-col items-center justify-center leading-tight">
+                <span>Terms &</span>
+                <span>Conditions</span>
+            </div>
+            <div class="flex-1 h-px bg-gray-300"></div>
+        </div>
+        <div class="flex-1 flex items-center">
+            <div class="border border-gray-300 px-6 py-3 rounded-lg font-semibold text-gray-700 bg-white">Payment</div>
+            <div class="flex-1 h-px bg-gray-300"></div>
+        </div>
+        <div>
+            <div class="bg-black text-white px-6 py-3 rounded-lg font-semibold">Confirmation</div>
+        </div>
+    </div>
+
+    <div class="w-full max-w-4xl mx-auto">
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+            <strong class="font-bold">Success!</strong>
+            <span class="block sm:inline">Your membership has been confirmed.</span>
+        </div>
+
+        <h1 class="text-3xl font-bold text-center mb-8">Membership Confirmation</h1>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4">Thank you for joining MiDAS Fitness!</h2>
+            <p class="mb-4">Your membership has been successfully processed. You can now enjoy all the benefits of your membership.</p>
+            
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h3 class="font-bold mb-2">Membership Details</h3>
+                    <p><strong>Plan:</strong> @offer?.Title</p>
+                    <p><strong>Duration:</strong> @offer?.Duration</p>
+                    <p><strong>Location:</strong> @offer?.Location</p>
+                    <p><strong>Start Date:</strong> @(user?.StartDate.ToString("MMMM dd, yyyy"))</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-2">Member Information</h3>
+                    <p><strong>Name:</strong> @user?.FirstName @user?.LastName</p>
+                    <p><strong>Email:</strong> @user?.Email</p>
+                    <p><strong>Phone:</strong> @user?.CellPhone</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center">
+            <a href="@Url.Action("Index", "Home")" class="px-6 py-2 bg-black text-white rounded font-medium">
+                Return to Home
+            </a>
+        </div>
+    </div>
+</div>

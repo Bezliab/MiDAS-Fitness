@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using MIDAS_Fitness.Models;
 using MIDAS_Fitness.Data;
 using System.Security.Cryptography;
@@ -54,6 +55,10 @@ namespace MIDAS_Fitness.Controllers
 
             if (!ModelState.IsValid)
             {
+                // Get the offer to pass back to the view
+                var offer = GetOffers().FirstOrDefault(o => o.Id == id);
+                ViewBag.OfferId = id;
+                ViewData["Offer"] = offer;
                 return View(model);
             }
 
@@ -65,7 +70,7 @@ namespace MIDAS_Fitness.Controllers
                 model.PasswordHash = Convert.ToBase64String(hash);
 
                 // Handle image upload
-                string assetsPath = Path.Combine(Directory.GetCurrentDirectory(), "Assets");
+                string assetsPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
                 if (!Directory.Exists(assetsPath))
                     Directory.CreateDirectory(assetsPath);
 
@@ -77,7 +82,7 @@ namespace MIDAS_Fitness.Controllers
                     {
                         await profilePhoto.CopyToAsync(stream);
                     }
-                    model.ProfilePhotoPath = fileName;
+                    model.ProfilePhotoPath = $"/uploads/{fileName}";
                 }
                 else if (!string.IsNullOrEmpty(photoData))
                 {
@@ -86,19 +91,26 @@ namespace MIDAS_Fitness.Controllers
                     var fileName = $"{Guid.NewGuid()}.png";
                     var filePath = Path.Combine(assetsPath, fileName);
                     await System.IO.File.WriteAllBytesAsync(filePath, bytes);
-                    model.ProfilePhotoPath = fileName;
+                    model.ProfilePhotoPath = $"/uploads/{fileName}";
                 }
 
                 // Save to database
                 _context.PersonalDetails.Add(model);
                 await _context.SaveChangesAsync();
 
-                // Fix: Pass both id and userId as route values
                 return RedirectToAction("Terms", new { id = id, userId = model.Id });
             }
             catch (Exception ex)
             {
+                // Log the specific error
                 Console.WriteLine($"Error: {ex.Message}");
+                Console.WriteLine($"Stack Trace: {ex.StackTrace}");
+                
+                // Get the offer to pass back to the view
+                var offer = GetOffers().FirstOrDefault(o => o.Id == id);
+                ViewBag.OfferId = id;
+                ViewData["Offer"] = offer;
+                
                 ModelState.AddModelError("", "An error occurred while saving your details. Please try again.");
                 return View(model);
             }
@@ -109,16 +121,23 @@ namespace MIDAS_Fitness.Controllers
 
         public IActionResult Terms(int id, int userId)
         {
+            // Get the specific offer
             var offer = GetOffers().FirstOrDefault(o => o.Id == id);
             if (offer == null) return NotFound();
-
+            
+            // Get the user details
             var user = _context.PersonalDetails.Find(userId);
             if (user == null) return NotFound();
-
-            ViewData["Offer"] = offer;
-            ViewData["User"] = user;
+            
+            // Pass data to the view
             ViewBag.OfferId = id;
             ViewBag.UserId = userId;
+            ViewData["Offer"] = offer;
+            ViewData["User"] = user;
+            
+            // Load all membership offers to display in the view
+            var offers = GetOffers();
+            ViewData["Offers"] = offers;
 
             return View();
         }
@@ -129,15 +148,45 @@ namespace MIDAS_Fitness.Controllers
             if (!acceptTerms)
             {
                 TempData["ErrorMessage"] = "You must accept the terms and conditions to continue.";
-                return RedirectToAction("Terms", new { id = id, userId = userId });
+                return RedirectToAction("Terms", new { id, userId });
             }
 
             // Redirect to payment with both id and userId
-            return RedirectToAction("Payment", new { id = id, userId = userId });
+            return RedirectToAction("Payment", new { id, userId });
+        }
+        
+        public IActionResult Payment(int id, int userId)
+        {
+            var offer = GetOffers().FirstOrDefault(o => o.Id == id);
+            if (offer == null) return NotFound();
+
+            var user = _context.PersonalDetails.Find(userId);
+            if (user == null) return NotFound();
+
+            ViewBag.OfferId = id;
+            ViewBag.UserId = userId;
+            ViewData["Offer"] = offer;
+            ViewData["User"] = user;
+
+            return View();
         }
 
+        [HttpPost]
+        public async Task<IActionResult> ProcessPayment(int id, int userId)
+        {
+            var offer = GetOffers().FirstOrDefault(o => o.Id == id);
+            if (offer == null) return NotFound();
 
-        public IActionResult Payment(int id, int userId)
+            var user = _context.PersonalDetails.Find(userId);
+            if (user == null) return NotFound();
+
+            // In a real application, you would process the payment here
+            // For now, we'll just redirect to the confirmation page
+
+            return RedirectToAction("Confirmation", new { id, userId });
+        }
+
+        public IActionResult Confirmation(int id, int userId)
         {
             var offer = GetOffers().FirstOrDefault(o => o.Id == id);
             if (offer == null) return NotFound();
