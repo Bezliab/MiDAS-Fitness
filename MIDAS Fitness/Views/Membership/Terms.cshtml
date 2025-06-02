@@ -46,10 +46,10 @@
 
                 <h3 class="font-bold mb-2">2. MEMBERSHIP OFFERS</h3>
                 <ul class="mb-4">
-                    @foreach (var offer in offers)
+                    @foreach (var membershipOffer in offers)
                     {
                         <li class="mb-2">
-                            <strong>@offer.Title:</strong> @offer.Duration - ₦@offer.FullCost.ToString("N2") (Signup Fee: ₦@offer.SignupFee.ToString("N2"))
+                            <strong>@membershipOffer.Title:</strong> @membershipOffer.Duration - ₦@membershipOffer.FullCost.ToString("N2") (Signup Fee: ₦@membershipOffer.SignupFee.ToString("N2"))
                         </li>
                     }
                 </ul>

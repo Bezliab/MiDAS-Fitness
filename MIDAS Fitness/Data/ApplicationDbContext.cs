@@ -11,6 +11,8 @@ namespace MIDAS_Fitness.Data
         }
 
         public DbSet<PersonalDetails> PersonalDetails { get; set; }
+        public DbSet<EmailTrackingEvent> EmailTrackingEvents { get; set; }
+        public DbSet<EmailTrackingLink> EmailTrackingLinks { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -72,6 +74,22 @@ namespace MIDAS_Fitness.Data
             modelBuilder.Entity<PersonalDetails>()
                 .Property(p => p.StartDate)
                 .HasColumnType("datetime2");
+
+            // Configure EmailTrackingEvent entity
+
+            modelBuilder.Entity<EmailTrackingEvent>()
+                .HasIndex(e => e.TrackingId);
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<EmailTrackingEvent>()
+                .HasIndex(e => e.RecipientEmail);
+
+            modelBuilder.Entity<EmailTrackingLink>()
+                .HasIndex(e => e.TrackingId);
+
+            modelBuilder.Entity<EmailTrackingLink>()
+                .HasIndex(e => e.LinkId);
         }
     }
 }
+    

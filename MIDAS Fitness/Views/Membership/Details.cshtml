@@ -135,10 +135,8 @@
                 <input type="hidden" name="photoData" id="photoData" />
             </div>
 
-            <div id="capturedPhotoContainer" class="col-span-2 mt-4 flex justify-center hidden">
-                <div class="border p-2 rounded-md w-48 h-48">
-                    <img id="capturedPhoto" src="/placeholder.svg" alt="Profile" class="w-full h-full object-cover" />
-                </div>
+            <div id="capturedPhotoContainer" class="mt-2 hidden">
+                <img id="capturedPhoto" src="" alt="Profile Photo" class="w-32 h-32 object-cover rounded-md border border-gray-300" />
             </div>
         </div>
 
@@ -241,7 +239,19 @@
                 .catch(function(err) {
                     console.error("Error accessing camera:", err);
                     alert("Could not access camera. Please check permissions.");
+                    closeCamera();
                 });
+        }
+
+        function closeCamera() {
+            const cameraModal = document.getElementById('cameraModal');
+            cameraModal.classList.add('hidden');
+            
+            // Stop the camera stream if it exists
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
         }
 
         function takePhoto() {
@@ -313,25 +323,12 @@
                     capturedPhoto.src = e.target.result;
                     capturedPhotoContainer.classList.remove('hidden');
 
-                    // Store the image data in the hidden input
-                    document.getElementById('photoData').value = e.target.result;
+                    // Clear the photoData field since we're using file upload
+                    document.getElementById('photoData').value = '';
                 };
 
                 reader.readAsDataURL(input.files[0]);
             }
-        }
-
-        function closeCamera() {
-            const cameraModal = document.getElementById('cameraModal');
-
-            // Stop all video streams
-            if (stream) {
-                stream.getTracks().forEach(track => track.stop());
-                stream = null;
-            }
-
-            // Hide the modal
-            cameraModal.classList.add('hidden');
         }
     </script>
 }
