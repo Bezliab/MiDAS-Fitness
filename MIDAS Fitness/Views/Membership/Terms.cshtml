@@ -46,15 +46,15 @@
 
                 <h3 class="font-bold mb-2">2. MEMBERSHIP OFFERS</h3>
                 <ul class="mb-4">
-                @*     @foreach (var offer in offers) *@
-                @*     { *@
-                @*         <li class="mb-2"> *@
-                @*             <strong>@offer.Title:</strong> @offer.Duration - ₦@offer.FullCost.ToString("N2") (Signup Fee: ₦@offer.SignupFee.ToString("N2")) *@
-                @*         </li> *@
-                @*     } *@
-                @* </ul> *@
+                    @foreach (var offer in offers)
+                    {
+                        <li class="mb-2">
+                            <strong>@offer.Title:</strong> @offer.Duration - ₦@offer.FullCost.ToString("N2") (Signup Fee: ₦@offer.SignupFee.ToString("N2"))
+                        </li>
+                    }
+                </ul>
 
-                <h3 class="font-bold mb-2">3. FEES AND PAYMENTS</h3>
+                3. FEES AND PAYMENTS
                 <p class="mb-4">Members agree to pay the membership fees as outlined in the selected membership plan. A signup fee is due at the time of registration. The total cost of the membership is as specified in the selected plan.</p>
 
                 <h3 class="font-bold mb-2">4. FACILITY RULES</h3>
