@@ -222,6 +222,8 @@ namespace MIDAS_Fitness.Controllers
         [HttpPost]
         public async Task<IActionResult> AcceptTerms(int id, int userId, bool acceptTerms)
         {
+            Console.WriteLine($"AcceptTerms called with id: {id}, userId: {userId}, acceptTerms: {acceptTerms}");
+
             if (!acceptTerms)
             {
                 TempData["ErrorMessage"] = "You must accept the terms and conditions to continue.";
@@ -230,40 +232,77 @@ namespace MIDAS_Fitness.Controllers
 
             try
             {
-                // Get the user details
-                var user = await _context.PersonalDetails.FindAsync(userId);
-                if (user == null) return NotFound();
+                // Get the user details with fallback
+                PersonalDetails? user = null;
+                MembershipOffer? offer = null;
+                string userEmail = "user@example.com"; // Default fallback
+                string userName = "Valued Customer"; // Default fallback
 
-                // Get the offer details
-                var offer = GetOffers().FirstOrDefault(o => o.Id == id);
-                if (offer == null) return NotFound();
-                Console.WriteLine(userId);
+                try
+                {
+                    user = await _context.PersonalDetails.FindAsync(userId);
+                    offer = GetOffers().FirstOrDefault(o => o.Id == id);
 
-                // Send confirmation email with tracking
+                    if (user != null)
+                    {
+                        userEmail = user.Email;
+                        userName = $"{user.FirstName} {user.LastName}";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error retrieving user/offer data: {ex.Message}");
+                    // Continue with default values
+                }
+
+                // Send confirmation email with simplified approach
                 string subject = "MiDAS Fitness - Terms & Conditions Accepted";
-                string body = GenerateTermsAcceptanceEmail(user, offer);
+                string body = GenerateSimpleTermsAcceptanceEmail(userName, offer);
 
-                // Use the emailType parameter to categorize this email for tracking
-                await _emailService.SendEmailAsync(user.Email, subject, body, "terms_acceptance", userId);
+                try
+                {
+                    // Use the simple email method without tracking
+                    await _emailService.SendSimpleEmailAsync(userEmail, subject, body);
+                    TempData["SuccessMessage"] = "Terms accepted successfully! A confirmation email has been sent.";
+                }
+                catch (Exception emailEx)
+                {
+                    Console.WriteLine($"Email Error: {emailEx.Message}");
+                    TempData["WarningMessage"] = "Terms accepted! However, we couldn't send you a confirmation email. Your registration is still proceeding.";
+                }
 
-                // Redirect to payment with both id and userId
-                return RedirectToAction("Payment", new { id, userId });
+                // Check if user wants to organize payment in facility
+                if (user != null && user.OrganizePaymentInFacility)
+                {
+                    // Skip payment and go directly to confirmation
+                    TempData["PaymentMessage"] = "You have chosen to organize payment at the facility. Please visit our location to complete your payment.";
+                    return RedirectToAction("Confirmation", new { id, userId });
+                }
+                else
+                {
+                    // Proceed to payment page
+                    return RedirectToAction("Payment", new { id, userId });
+                }
             }
             catch (Exception ex)
             {
-                // Log the error
-                Console.WriteLine($"Email Error: {ex.Message}");
+                // Log the error but don't stop the process
+                Console.WriteLine($"General Error: {ex.Message}");
+                Console.WriteLine($"Stack Trace: {ex.StackTrace}");
 
-                // Add a warning message but still continue to payment
-                TempData["WarningMessage"] = "We couldn't send you a confirmation email, but your registration is proceeding.";
-
-                // Redirect to payment even if email fails
-                return RedirectToAction("Payment", new { id, userId });
+                TempData["ErrorMessage"] = "An error occurred while processing your request. Please try again.";
+                return RedirectToAction("Terms", new { id, userId });
             }
         }
 
-        private string GenerateTermsAcceptanceEmail(PersonalDetails user, MembershipOffer offer)
+        private string GenerateSimpleTermsAcceptanceEmail(string userName, MembershipOffer? offer)
         {
+            var offerTitle = offer?.Title ?? "Membership Plan";
+            var offerDuration = offer?.Duration ?? "Access to gym facilities";
+            var offerCost = offer?.FullCost.ToString("N2") ?? "0.00";
+            var offerSignupFee = offer?.SignupFee.ToString("N2") ?? "0.00";
+            var offerLocation = offer?.Location ?? "All Locations";
+
             return $@"
             <!DOCTYPE html>
             <html>
@@ -273,8 +312,6 @@ namespace MIDAS_Fitness.Controllers
                         font-family: Arial, sans-serif;
                         line-height: 1.6;
                         color: #333;
-                    }}
-                    .container {{
                         max-width: 600px;
                         margin: 0 auto;
                         padding: 20px;
@@ -284,10 +321,12 @@ namespace MIDAS_Fitness.Controllers
                         color: #fff;
                         padding: 20px;
                         text-align: center;
+                        border-radius: 8px 8px 0 0;
                     }}
                     .content {{
-                        padding: 20px;
+                        padding: 30px;
                         background-color: #f9f9f9;
+                        border-radius: 0 0 8px 8px;
                     }}
                     .footer {{
                         text-align: center;
@@ -295,45 +334,45 @@ namespace MIDAS_Fitness.Controllers
                         font-size: 12px;
                         color: #777;
                     }}
-                    .button {{
-                        display: inline-block;
-                        background-color: #000;
-                        color: #fff;
-                        padding: 10px 20px;
-                        text-decoration: none;
-                        border-radius: 4px;
-                        margin-top: 20px;
+                    .highlight {{
+                        background-color: #fff;
+                        padding: 15px;
+                        border-radius: 5px;
+                        margin: 15px 0;
                     }}
                 </style>
             </head>
             <body>
-                <div class='container'>
-                    <div class='header'>
-                        <h1>MiDAS Fitness</h1>
+                <div class='header'>
+                    <h1>MiDAS Fitness</h1>
+                    <p>Your Fitness Journey Starts Here</p>
+                </div>
+                <div class='content'>
+                    <h2>Terms & Conditions Accepted ✓</h2>
+                    <p>Dear {userName},</p>
+                    <p>Thank you for accepting our Terms & Conditions! Your membership registration is progressing smoothly.</p>
+                    
+                    <div class='highlight'>
+                        <h3>Your Membership Details:</h3>
+                        <p><strong>Plan:</strong> {offerTitle}</p>
+                        <p><strong>Duration:</strong> {offerDuration}</p>
+                        <p><strong>Total Cost:</strong> ₦{offerCost}</p>
+                        <p><strong>Signup Fee:</strong> ₦{offerSignupFee}</p>
+                        <p><strong>Location:</strong> {offerLocation}</p>
                     </div>
-                    <div class='content'>
-                        <h2>Terms & Conditions Accepted</h2>
-                        <p>Dear {user.FirstName} {user.LastName},</p>
-                        <p>Thank you for accepting our Terms & Conditions. Your membership registration is almost complete!</p>
-                        
-                        <h3>Membership Details:</h3>
-                        <ul>
-                            <li><strong>Membership Type:</strong> {offer.Title}</li>
-                            <li><strong>Duration:</strong> {offer.Duration}</li>
-                            <li><strong>Full Cost:</strong> ₦{offer.FullCost:N2}</li>
-                            <li><strong>Signup Fee:</strong> ₦{offer.SignupFee:N2}</li>
-                            <li><strong>Location:</strong> {offer.Location}</li>
-                        </ul>
-                        
-                        <p>Please proceed to complete your payment to activate your membership.</p>
-                        
-                        <p>If you have any questions, please don't hesitate to contact us.</p>
-                        
-                        <p>Best regards,<br>MiDAS Fitness Team</p>
-                    </div>
-                    <div class='footer'>
-                        <p>© {DateTime.Now.Year} MiDAS Fitness. All rights reserved.</p>
-                    </div>
+                    
+                    <p><strong>Next Step:</strong> Please complete your payment to activate your membership.</p>
+                    
+                    <p>If you have any questions or need assistance, please don't hesitate to contact our support team.</p>
+                    
+                    <p>Welcome to the MiDAS Fitness family!</p>
+                    
+                    <p>Best regards,<br>
+                    <strong>MiDAS Fitness Team</strong></p>
+                </div>
+                <div class='footer'>
+                    <p>© {DateTime.Now.Year} MiDAS Fitness. All rights reserved.</p>
+                    <p>This is an automated message. Please do not reply to this email.</p>
                 </div>
             </body>
             </html>";
@@ -384,6 +423,28 @@ namespace MIDAS_Fitness.Controllers
             ViewData["User"] = user;
 
             return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> TestEmail(string email = "test@example.com")
+        {
+            try
+            {
+                string subject = "MiDAS Fitness - Test Email";
+                string body = @"
+                    <h1>Test Email</h1>
+                    <p>This is a test email to verify your email configuration is working.</p>
+                    <p>If you receive this email, your email settings are configured correctly.</p>
+                ";
+
+                await _emailService.SendSimpleEmailAsync(email, subject, body);
+
+                return Json(new { success = true, message = $"Test email sent successfully to {email}" });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = $"Email failed: {ex.Message}" });
+            }
         }
     }
 }
