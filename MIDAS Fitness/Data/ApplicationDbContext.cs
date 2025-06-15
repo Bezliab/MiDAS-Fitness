@@ -13,6 +13,8 @@ namespace MIDAS_Fitness.Data
         public DbSet<PersonalDetails> PersonalDetails { get; set; }
         public DbSet<EmailTrackingEvent> EmailTrackingEvents { get; set; }
         public DbSet<EmailTrackingLink> EmailTrackingLinks { get; set; }
+        public DbSet<BlogPost> BlogPosts { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -89,6 +91,38 @@ namespace MIDAS_Fitness.Data
 
             modelBuilder.Entity<EmailTrackingLink>()
                 .HasIndex(e => e.LinkId);
+
+
+            // Configure BlogPost entity
+            modelBuilder.Entity<BlogPost>()
+                .HasKey(b => b.Id);
+
+            modelBuilder.Entity<BlogPost>()
+                .Property(b => b.Title)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            modelBuilder.Entity<BlogPost>()
+                .Property(b => b.Subtitle)
+                .IsRequired()
+                .HasMaxLength(500);
+
+            modelBuilder.Entity<BlogPost>()
+                .Property(b => b.Content)
+                .IsRequired();
+
+            modelBuilder.Entity<BlogPost>()
+                .Property(b => b.Author)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            modelBuilder.Entity<BlogPost>()
+                .Property(b => b.Category)
+                .HasMaxLength(50);
+
+            modelBuilder.Entity<BlogPost>()
+                .Property(b => b.ImagePath)
+                .HasMaxLength(255);
         }
     }
 }
