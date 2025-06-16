@@ -1,5 +1,5 @@
-
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using MIDAS_Fitness.Data;
 using MIDAS_Fitness.Models;
 using MIDAS_Fitness.Services;
@@ -23,6 +23,17 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddTransient<EmailTrackingService>();
 builder.Services.AddTransient<EmailService>();
 
+// Add Authentication
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Auth/Login";
+        options.LogoutPath = "/Auth/Logout";
+        options.AccessDeniedPath = "/Auth/Login";
+        options.ExpireTimeSpan = TimeSpan.FromHours(1);
+        options.SlidingExpiration = true;
+    });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -37,10 +48,13 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// Add authentication middleware
+app.UseAuthentication();
 app.UseAuthorization();
 
+// Configure routes - Landing page as default for non-authenticated users
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Auth}/{action=Landing}/{id?}");
 
 app.Run();

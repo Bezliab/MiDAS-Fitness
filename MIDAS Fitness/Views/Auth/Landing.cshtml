@@ -1,0 +1,151 @@
+﻿@{
+    ViewData["Title"] = "Welcome to MiDAS Fitness";
+    Layout = "~/Views/Shared/_LandingLayout.cshtml";
+}
+
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-red-900 to-black flex items-center justify-center relative overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,<svg width=" 60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.1"><circle cx="30" cy="30" r="2" /></g></g></svg>'); background-size: 60px 60px;"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="text-center z-10 px-4 max-w-4xl mx-auto">
+        <!-- Success Message for returning users -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+                <span class="block sm:inline">@TempData["SuccessMessage"]</span>
+            </div>
+        }
+
+        <!-- Welcome message for authenticated users -->
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded relative mb-6" role="alert">
+                <strong class="font-bold">Welcome back, @User.FindFirst("FirstName")?.Value!</strong>
+                <span class="block sm:inline">Ready to continue your fitness journey?</span>
+            </div>
+        }
+
+        <!-- Animated Welcome Text -->
+        <div class="mb-8">
+            <h1 id="welcomeText" class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-wider">
+                <!-- Letters will be inserted here by JavaScript -->
+            </h1>
+
+            <!-- Motto Message -->
+            <p id="mottoText" class="text-xl md:text-2xl text-gray-300 mb-12 opacity-0 transform translate-y-4 transition-all duration-1000 max-w-3xl mx-auto">
+                Transform Your Body, Transform Your Life - Where Strength Meets Determination
+            </p>
+        </div>
+
+        <!-- Action Buttons - Different for authenticated vs non-authenticated users -->
+        <div id="actionButtons" class="flex flex-col sm:flex-row gap-6 justify-center items-center opacity-0 transform translate-y-8 transition-all duration-1000">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a href="@Url.Action("Index", "Home")"
+                   class="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl min-w-[200px]">
+                    ENTER DASHBOARD
+                </a>
+                <a href="@Url.Action("Index", "Membership")"
+                   class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl min-w-[200px]">
+                    VIEW MEMBERSHIPS
+                </a>
+            }
+            else
+            {
+                <a href="@Url.Action("Register", "Auth")"
+                   class="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl min-w-[200px]">
+                    CREATE ACCOUNT
+                </a>
+                <a href="@Url.Action("Login", "Auth")"
+                   class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl min-w-[200px]">
+                    LOGIN
+                </a>
+            }
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-white rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="absolute top-20 left-10 w-20 h-20 bg-red-600 rounded-full opacity-20 animate-pulse"></div>
+    <div class="absolute bottom-20 right-10 w-16 h-16 bg-white rounded-full opacity-10 animate-pulse delay-1000"></div>
+    <div class="absolute top-1/2 left-5 w-12 h-12 bg-yellow-400 rounded-full opacity-15 animate-pulse delay-500"></div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const welcomeText = document.getElementById('welcomeText');
+            const mottoText = document.getElementById('mottoText');
+            const actionButtons = document.getElementById('actionButtons');
+
+            // Split message into words, keeping "FITNESS" together
+            const words = ["WELCOME", "TO", "MIDAS", "FITNESS"];
+            let wordIndex = 0;
+
+            // Clear the welcome text container
+            welcomeText.innerHTML = '';
+
+            // Create spans for each word
+            words.forEach((word, index) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.style.display = 'inline-block';
+                wordSpan.style.marginRight = '0.5em';
+
+                // Create spans for each letter in the word
+                word.split('').forEach((letter, letterIndex) => {
+                    const letterSpan = document.createElement('span');
+                    letterSpan.textContent = letter;
+                    letterSpan.style.opacity = '0';
+                    letterSpan.style.transform = 'translateY(50px)';
+                    letterSpan.style.transition = 'all 0.6s ease';
+                    letterSpan.style.display = 'inline-block';
+                    wordSpan.appendChild(letterSpan);
+                });
+
+                welcomeText.appendChild(wordSpan);
+            });
+
+            // Animate words one by one
+            function animateWord() {
+                if (wordIndex < words.length) {
+                    const currentWord = welcomeText.children[wordIndex];
+                    const letters = currentWord.children;
+
+                    // Animate each letter in the current word
+                    for (let i = 0; i < letters.length; i++) {
+                        setTimeout(() => {
+                            letters[i].style.opacity = '1';
+                            letters[i].style.transform = 'translateY(0)';
+                        }, i * 100); // 0.1s delay between letters in same word
+                    }
+
+                    wordIndex++;
+                    setTimeout(animateWord, words[wordIndex - 1].length * 100 + 300); // Wait for word to finish + 0.3s
+                } else {
+                    // After all words are animated, show motto and buttons
+                    setTimeout(() => {
+                        mottoText.style.opacity = '1';
+                        mottoText.style.transform = 'translateY(0)';
+
+                        setTimeout(() => {
+                            actionButtons.style.opacity = '1';
+                            actionButtons.style.transform = 'translateY(0)';
+                        }, 500);
+                    }, 500);
+                }
+            }
+
+            // Start animation after a brief delay
+            setTimeout(animateWord, 500);
+        });
+    </script>
+}

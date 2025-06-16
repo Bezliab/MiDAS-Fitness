@@ -14,6 +14,7 @@ namespace MIDAS_Fitness.Data
         public DbSet<EmailTrackingEvent> EmailTrackingEvents { get; set; }
         public DbSet<EmailTrackingLink> EmailTrackingLinks { get; set; }
         public DbSet<BlogPost> BlogPosts { get; set; }
+        public DbSet<User> Users { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -123,7 +124,46 @@ namespace MIDAS_Fitness.Data
             modelBuilder.Entity<BlogPost>()
                 .Property(b => b.ImagePath)
                 .HasMaxLength(255);
+
+            // Configure User entity
+            modelBuilder.Entity<User>()
+                .HasKey(u => u.Id);
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.FirstName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.LastName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.Email)
+                .IsRequired()
+                .HasMaxLength(255);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.PasswordHash)
+                .IsRequired()
+                .HasMaxLength(500);
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.PhoneNumber)
+                .HasMaxLength(20);
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.CreatedDate)
+                .HasColumnType("datetime2");
         }
     }
 }
+
+
+
     
