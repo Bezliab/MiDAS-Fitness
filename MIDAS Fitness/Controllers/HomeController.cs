@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using MIDAS_Fitness.Models;
-using System.Web;
 
 namespace MIDAS_Fitness.Controllers
 {
@@ -18,12 +17,16 @@ namespace MIDAS_Fitness.Controllers
         [Authorize] // Require authentication to access home page
         public IActionResult Index()
         {
-            // Welcome message for authenticated users
-            if (TempData["SuccessMessage"] == null)
+            // Check if cookie exists to determine if welcome message should be shown
+            bool welcomeShown = Request.Cookies.ContainsKey("welcomeShown") && Request.Cookies["welcomeShown"] == "true";
+
+            // Only show welcome message if it hasn't been shown before
+            if (!welcomeShown && TempData["SuccessMessage"] == null)
             {
                 var userName = User.FindFirst("FirstName")?.Value ?? User.Identity?.Name ?? "Member";
                 ViewBag.WelcomeMessage = $"Welcome to your dashboard, {userName}!";
             }
+
             return View();
         }
 
@@ -50,33 +53,17 @@ namespace MIDAS_Fitness.Controllers
             {
                 try
                 {
-                    // Create message content
-                    var messageContent = $"Hi MiDAS Fitness! 👋\n\n" +
-                                       $"Name: {model.Name}\n" +
-                                       $"Email: {model.Email}\n" +
-                                       $"Phone: {model.Phone}\n" +
-                                       $"Location: {model.Location}\n" +
-                                       $"Preferred Gym: {model.PreferredGym}\n" +
-                                       $"Fitness Goal: {model.FitnessGoal}\n\n" +
-                                       $"Message: {model.Message}\n\n" +
-                                       $"Please contact me via: {model.ContactMethod}";
+                    // Log the contact form submission
+                    _logger.LogInformation($"Contact form submitted by {model.Name} ({model.Email})");
 
-                    // URL encode the message
-                    var encodedMessage = HttpUtility.UrlEncode(messageContent);
+                    // Set success message
+                    TempData["SuccessMessage"] = $"Thank you {model.Name}! Your message has been sent successfully. We will contact you soon at {model.Email}.";
 
-                    // Generate URLs for different contact methods
-                    var whatsappUrl = $"https://wa.me/2341234567890?text={encodedMessage}";
-                    var twitterUrl = $"https://twitter.com/intent/tweet?text={HttpUtility.UrlEncode($"@MidasFitness {model.Message}")}";
+                    // Set a session flag to prevent multiple submissions
+                    HttpContext.Session.SetString("ContactFormSubmitted", "true");
 
-                    // Store the URLs in ViewBag for JavaScript to use
-                    ViewBag.WhatsAppUrl = whatsappUrl;
-                    ViewBag.TwitterUrl = twitterUrl;
-                    ViewBag.ContactMethod = model.ContactMethod;
-                    ViewBag.ShowRedirect = true;
-
-                    TempData["SuccessMessage"] = $"Thank you {model.Name}! Your message is ready to send via {model.ContactMethod}.";
-
-                    return View(model);
+                    // Redirect to prevent form resubmission
+                    return RedirectToAction("Contact");
                 }
                 catch (Exception ex)
                 {

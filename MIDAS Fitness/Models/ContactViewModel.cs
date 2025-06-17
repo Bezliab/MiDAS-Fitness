@@ -29,8 +29,5 @@ namespace MIDAS_Fitness.Models
         [Required(ErrorMessage = "Message is required")]
         [StringLength(1000, ErrorMessage = "Message cannot exceed 1000 characters")]
         public string Message { get; set; } = string.Empty;
-
-        [Required(ErrorMessage = "Please select your preferred contact method")]
-        public string ContactMethod { get; set; } = string.Empty;
     }
 }

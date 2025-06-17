@@ -27,151 +27,213 @@
             </p>
         </div>
 
-        <!-- Contact Form -->
+        <!-- Contact Form or Success Message -->
         <div class="max-w-2xl mx-auto">
-            <div class="bg-black bg-opacity-80 backdrop-blur-sm rounded-lg p-8 shadow-2xl">
-                <h2 class="text-white text-3xl font-bold text-center mb-8">GET STARTED TODAY</h2>
-
-                @if (TempData["SuccessMessage"] != null)
-                {
-                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
-                            <strong class="font-bold">Success!</strong>
-                            <span class="block sm:inline">@TempData["SuccessMessage"]</span>
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <!-- Success Message Display - Hide Form -->
+                <div class="bg-black bg-opacity-80 backdrop-blur-sm rounded-lg p-8 shadow-2xl text-center">
+                    <div class="mb-6">
+                        <i class="fas fa-check-circle text-green-400 text-6xl mb-4"></i>
+                        <h2 class="text-white text-3xl font-bold mb-4">MESSAGE SENT SUCCESSFULLY!</h2>
+                        <div class="bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-lg mb-6" role="alert">
+                            <p class="text-lg font-semibold">@TempData["SuccessMessage"]</p>
                         </div>
-                }
-
-                @if (!ViewData.ModelState.IsValid)
-                {
-                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6" role="alert">
-                            <strong class="font-bold">Please fix the following errors:</strong>
-                            <ul class="mt-2">
-                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
-                            {
-                                        <li>• @error.ErrorMessage</li>
-                            }
-                            </ul>
-                        </div>
-                }
-
-                <form asp-action="Contact" method="post" class="space-y-6">
-                    <!-- Name -->
-                    <div>
-                        <label asp-for="Name" class="block text-white text-sm font-medium mb-2">Your Name</label>
-                        <input asp-for="Name" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" placeholder="Enter your full name" required />
+                        <p class="text-white text-lg mb-8">
+                            Thank you for contacting MiDAS Fitness! We have received your message and will get back to you as soon as possible.
+                        </p>
                     </div>
 
-                    <!-- Email -->
-                    <div>
-                        <label asp-for="Email" class="block text-white text-sm font-medium mb-2">Your Email Address</label>
-                        <input asp-for="Email" type="email" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" placeholder="your.email@example.com" required />
-                    </div>
-
-                    <!-- Phone -->
-                    <div>
-                        <label asp-for="Phone" class="block text-white text-sm font-medium mb-2">Phone Number</label>
-                        <input asp-for="Phone" type="tel" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" placeholder="+234 123 456 7890" required />
-                    </div>
-
-                    <!-- Location -->
-                    <div>
-                        <label asp-for="Location" class="block text-white text-sm font-medium mb-2">Your Location</label>
-                        <input asp-for="Location" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" placeholder="City, State" required />
-                    </div>
-
-                    <!-- Preferred Gym -->
-                    <div>
-                        <label asp-for="PreferredGym" class="block text-white text-sm font-medium mb-2">Preferred Gym Location</label>
-                        <select asp-for="PreferredGym" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" required>
-                            <option value="">Select a location</option>
-                            <option value="Akala Branch">Akala Branch</option>
-                            <option value="Bodija Branch">Bodija Branch</option>
-                            <option value="Any Location">Any Location</option>
-                        </select>
-                    </div>
-
-                    <!-- Fitness Goal -->
-                    <div>
-                        <label asp-for="FitnessGoal" class="block text-white text-sm font-medium mb-2">Fitness Goal</label>
-                        <select asp-for="FitnessGoal" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" required>
-                            <option value="">Select your goal</option>
-                            <option value="Weight Loss">Weight Loss</option>
-                            <option value="Muscle Building">Muscle Building</option>
-                            <option value="General Fitness">General Fitness</option>
-                            <option value="Strength Training">Strength Training</option>
-                            <option value="Cardio Fitness">Cardio Fitness</option>
-                            <option value="Body Toning">Body Toning</option>
-                        </select>
-                    </div>
-
-                    <!-- Contact Method -->
-                    <div>
-                        <label asp-for="ContactMethod" class="block text-white text-sm font-medium mb-2">Preferred Contact Method</label>
-                        <select asp-for="ContactMethod" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" required>
-                            <option value="">Select contact method</option>
-                            <option value="WhatsApp">WhatsApp</option>
-                            <option value="Twitter">Twitter</option>
-                        </select>
-                    </div>
-
-                    <!-- Message -->
-                    <div>
-                        <label asp-for="Message" class="block text-white text-sm font-medium mb-2">Your Message</label>
-                        <textarea asp-for="Message" rows="5" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900 resize-none" placeholder="Tell us about your fitness goals and any questions you have..." required></textarea>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-4 px-6 rounded-lg text-lg transition-colors duration-300 transform hover:scale-105">
-                        SEND MESSAGE
-                    </button>
-                </form>
-
-                <!-- Contact Info -->
-                <div class="mt-8 pt-8 border-t border-gray-600">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-white">
-                        <div class="text-center">
-                            <i class="fas fa-phone text-yellow-400 text-2xl mb-2"></i>
-                            <p class="font-semibold">Call Us</p>
-                            <p>+234 123 456 7890</p>
-                        </div>
-                        <div class="text-center">
-                            <i class="fas fa-envelope text-yellow-400 text-2xl mb-2"></i>
-                            <p class="font-semibold">Email Us</p>
-                            <p>info@midasfitness.com</p>
+                    <!-- Action Buttons -->
+                    <div class="space-y-4">
+                        <a href="@Url.Action("Index", "Membership")"
+                           class="block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105">
+                            VIEW MEMBERSHIP PLANS
+                        </a>
+                        <div class="text-white text-sm">
+                            <p>Want to send another message?</p>
+                            <div class="mt-2 space-x-4">
+                                <a href="@Url.Action("Register", "Auth")" class="text-yellow-400 hover:text-yellow-300 underline">Create Account</a>
+                                <span class="text-gray-400">or</span>
+                                <a href="@Url.Action("Login", "Auth")" class="text-yellow-400 hover:text-yellow-300 underline">Login</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            }
+            else
+            {
+                <!-- Contact Form -->
+                <div class="bg-black bg-opacity-80 backdrop-blur-sm rounded-lg p-8 shadow-2xl">
+                    <h2 class="text-white text-3xl font-bold text-center mb-8">GET STARTED TODAY</h2>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6" role="alert">
+                            <strong class="font-bold">Please fix the following errors:</strong>
+                            <ul class="mt-2">
+                                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+                                    <li>• @error.ErrorMessage</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <form asp-action="Contact" method="post" class="space-y-6" id="contactForm">
+                        <!-- Name -->
+                        <div>
+                            <label asp-for="Name" class="block text-white text-sm font-medium mb-2">Your Name</label>
+                            <input asp-for="Name" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" placeholder="Enter your full name" required />
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label asp-for="Email" class="block text-white text-sm font-medium mb-2">Your Email Address</label>
+                            <input asp-for="Email" type="email" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" placeholder="your.email@example.com" required />
+                        </div>
+
+                        <!-- Phone -->
+                        <div>
+                            <label asp-for="Phone" class="block text-white text-sm font-medium mb-2">Phone Number</label>
+                            <input asp-for="Phone" type="tel" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" placeholder="+234 123 456 7890" required />
+                        </div>
+
+                        <!-- Location -->
+                        <div>
+                            <label asp-for="Location" class="block text-white text-sm font-medium mb-2">Your Location</label>
+                            <input asp-for="Location" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" placeholder="City, State" required />
+                        </div>
+
+                        <!-- Preferred Gym -->
+                        <div>
+                            <label asp-for="PreferredGym" class="block text-white text-sm font-medium mb-2">Preferred Gym Location</label>
+                            <select asp-for="PreferredGym" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" required>
+                                <option value="">Select a location</option>
+                                <option value="Akala Branch">Akala Branch</option>
+                                <option value="Bodija Branch">Bodija Branch</option>
+                                <option value="Any Location">Any Location</option>
+                            </select>
+                        </div>
+
+                        <!-- Fitness Goal -->
+                        <div>
+                            <label asp-for="FitnessGoal" class="block text-white text-sm font-medium mb-2">Fitness Goal</label>
+                            <select asp-for="FitnessGoal" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900" required>
+                                <option value="">Select your goal</option>
+                                <option value="Weight Loss">Weight Loss</option>
+                                <option value="Muscle Building">Muscle Building</option>
+                                <option value="General Fitness">General Fitness</option>
+                                <option value="Strength Training">Strength Training</option>
+                                <option value="Cardio Fitness">Cardio Fitness</option>
+                                <option value="Body Toning">Body Toning</option>
+                            </select>
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label asp-for="Message" class="block text-white text-sm font-medium mb-2">Your Message</label>
+                            <textarea asp-for="Message" rows="5" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-gray-900 resize-none" placeholder="Tell us about your fitness goals and any questions you have..." required></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submitBtn" class="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-4 px-6 rounded-lg text-lg transition-colors duration-300 transform hover:scale-105">
+                            <span id="submitText">SEND MESSAGE</span>
+                            <span id="loadingText" class="hidden">
+                                <i class="fas fa-spinner fa-spin mr-2"></i>SENDING...
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Contact Info -->
+                    <div class="mt-8 pt-8 border-t border-gray-600">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-white">
+                            <div class="text-center">
+                                <i class="fas fa-phone text-yellow-400 text-2xl mb-2"></i>
+                                <p class="font-semibold">Call Us</p>
+                                <p>+234 123 456 7890</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-envelope text-yellow-400 text-2xl mb-2"></i>
+                                <p class="font-semibold">Email Us</p>
+                                <p>Fadahunsimalik9@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
         </div>
 
-        <!-- Membership CTA -->
-        <div class="text-center mt-16">
-            <a href="@Url.Action("Index", "Membership")" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105">
-                VIEW MEMBERSHIP PLANS
-            </a>
-        </div>
+        <!-- Membership CTA (only show if no success message) -->
+        @if (TempData["SuccessMessage"] == null)
+        {
+            <div class="text-center mt-16">
+                <a href="@Url.Action("Index", "Membership")" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105">
+                    VIEW MEMBERSHIP PLANS
+                </a>
+            </div>
+        }
     </div>
 </div>
 
-@if (ViewBag.ShowRedirect == true)
-{
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                var contactMethod = '@ViewBag.ContactMethod';
-                var whatsappUrl = '@Html.Raw(ViewBag.WhatsAppUrl)';
-                var twitterUrl = '@Html.Raw(ViewBag.TwitterUrl)';
+@section Scripts {
+    <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const contactForm = document.getElementById('contactForm');
+                    const submitBtn = document.getElementById('submitBtn');
+                    const submitText = document.getElementById('submitText');
+                    const loadingText = document.getElementById('loadingText');
 
-                // Show confirmation and redirect
-                setTimeout(function() {
-                    if (contactMethod === 'WhatsApp') {
-                        if (confirm('Your message is ready! Click OK to open WhatsApp and send your message.')) {
-                            window.open(whatsappUrl, '_blank');
-                        }
-                    } else if (contactMethod === 'Twitter') {
-                        if (confirm('Your message is ready! Click OK to open Twitter and send your message.')) {
-                            window.open(twitterUrl, '_blank');
-                        }
+                    if (contactForm) {
+                        contactForm.addEventListener('submit', function(e) {
+                            e.preventDefault();
+
+                            // Show loading state
+                            submitBtn.disabled = true;
+                            submitText.classList.add('hidden');
+                            loadingText.classList.remove('hidden');
+
+                            // Get form data
+                            const formData = new FormData(contactForm);
+                            const name = formData.get('Name');
+                            const email = formData.get('Email');
+                            const phone = formData.get('Phone');
+                            const location = formData.get('Location');
+                            const preferredGym = formData.get('PreferredGym');
+                            const fitnessGoal = formData.get('FitnessGoal');
+                            const message = formData.get('Message');
+
+                            // Create email content
+                            const emailSubject = `New Contact Form Submission from ${name}`;
+                            const emailBody = `
+        New contact form submission from MiDAS Fitness website:
+
+        Name: ${name}
+        Email: ${email}
+        Phone: ${phone}
+        Location: ${location}
+        Preferred Gym: ${preferredGym}
+        Fitness Goal: ${fitnessGoal}
+
+        Message:
+        ${message}
+
+        ---
+        This message was sent from the MiDAS Fitness contact form.
+                            `.trim();
+
+                            // Create mailto link
+                            const mailtoLink = `mailto:Fadahunsimalik9@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+                            // Open email client
+                            window.location.href = mailtoLink;
+
+                            // Submit form to server for success message
+                            setTimeout(function() {
+                                contactForm.submit();
+                            }, 1000);
+                        });
                     }
-                }, 1000);
-            });
-        </script>
+                });
+    </script>
 }
