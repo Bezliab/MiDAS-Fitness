@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MIDAS_Fitness.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250616122924_CreateUserTable")]
+    [Migration("20250623114351_CreateUserTable")]
     partial class CreateUserTable
     {
         /// <inheritdoc />
