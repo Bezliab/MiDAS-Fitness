@@ -1,0 +1,173 @@
+﻿@model List<MIDAS_Fitness.Models.BlogPost>
+@{
+    ViewData["Title"] = "Blog - MiDAS Fitness";
+}
+
+<div class="min-h-screen bg-white">
+    <!-- Header -->
+    <div class="text-center py-16">
+        <h1 class="text-6xl font-bold text-black mb-12">BLOG</h1>
+    </div>
+
+    <!-- Featured Blog Cards (First 3) -->
+    <div class="container mx-auto px-4 pb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            @for (int i = 0; i < Math.Min(3, Model.Count); i++)
+            {
+                var post = Model[i];
+                <div class="blog-card cursor-pointer group" onclick="location.href='@Url.Action("Details", new { id = post.Id })'">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <div class="aspect-video overflow-hidden">
+                            <img src="@GetFeaturedImage(post, i)"
+                                 alt="@post.Title"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-black mb-2 group-hover:text-blue-600 transition-colors">
+                                @post.Title
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-3">@post.Subtitle</p>
+                            <div class="flex justify-between items-center text-xs text-gray-500">
+                                <span>By @post.Author</span>
+                                <span>@post.CreatedDate.ToString("MMM dd, yyyy")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Create New Post Button -->
+        <div class="text-center mt-12 mb-16">
+            <a href="@Url.Action("Create")" class="bg-black text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors text-lg">
+                Create New Post
+            </a>
+        </div>
+    </div>
+
+    <!-- Additional Blog Posts (if more than 3) -->
+    @if (Model.Count > 3)
+    {
+        <div class="bg-gray-50 py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">More Articles</h2>
+                <div id="additionalBlogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                    @for (int i = 3; i < Model.Count; i++)
+                    {
+                        var post = Model[i];
+                        <div class="blog-card cursor-pointer group" onclick="location.href='@Url.Action("Details", new { id = post.Id })'">
+                            <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                                <div class="aspect-video overflow-hidden">
+                                    <img src="@(post.ImagePath ?? "/images/placeholder-blog.jpg")"
+                                         alt="@post.Title"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold text-black mb-2 group-hover:text-blue-600 transition-colors">
+                                        @post.Title
+                                    </h3>
+                                    <p class="text-gray-600 text-sm mb-3">@post.Subtitle</p>
+                                    <div class="flex justify-between items-center text-xs text-gray-500">
+                                        <span>By @post.Author</span>
+                                        <span>@post.CreatedDate.ToString("MMM dd, yyyy")</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Load More Button -->
+                @if (ViewBag.HasMorePosts)
+                {
+                    <div class="text-center mt-12">
+                        <button id="loadMoreBtn"
+                                class="bg-transparent border-2 border-black text-black px-8 py-3 rounded-lg font-semibold hover:bg-black hover:text-white transition-colors duration-300"
+                                data-page="@(ViewBag.CurrentPage + 1)">
+                            LOAD MORE
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@functions {
+    string GetFeaturedImage(MIDAS_Fitness.Models.BlogPost post, int index)
+    {
+        if (!string.IsNullOrEmpty(post.ImagePath))
+            return post.ImagePath;
+
+        // Use specific images for the first 3 featured posts
+        return index switch
+        {
+            0 => "/images/gym-experience.jpg",
+            1 => "/images/group-fitness.jpg",
+            2 => "/images/biceps-training.jpg",
+            _ => "/images/placeholder-blog.jpg"
+        };
+    }
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const additionalBlogGrid = document.getElementById('additionalBlogGrid');
+
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    const page = parseInt(this.getAttribute('data-page'));
+
+                    fetch('@Url.Action("LoadMore")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+                        },
+                        body: JSON.stringify({ page: page })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Add new posts to additional grid
+                        data.posts.forEach(post => {
+                            const postCard = `
+                                <div class="blog-card cursor-pointer group" onclick="location.href='@Url.Action("Details")/${post.id}'">
+                                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                                        <div class="aspect-video overflow-hidden">
+                                            <img src="${post.imagePath}"
+                                                 alt="${post.title}"
+                                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                                        </div>
+                                        <div class="p-6">
+                                            <h3 class="text-xl font-bold text-black mb-2 group-hover:text-blue-600 transition-colors">
+                                                ${post.title}
+                                            </h3>
+                                            <p class="text-gray-600 text-sm mb-3">${post.subtitle}</p>
+                                            <div class="flex justify-between items-center text-xs text-gray-500">
+                                                <span>By ${post.author}</span>
+                                                <span>${post.createdDate}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            additionalBlogGrid.insertAdjacentHTML('beforeend', postCard);
+                        });
+
+                        // Update button
+                        if (data.hasMorePosts) {
+                            this.setAttribute('data-page', data.nextPage);
+                        } else {
+                            this.style.display = 'none';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading more posts:', error);
+                    });
+                });
+            }
+        });
+    </script>
+}

@@ -1,0 +1,235 @@
+﻿@{
+    var hideNavbar = Context.Request.Path.Value?.ToLower().Contains("/membership") == true ||
+                     Context.Request.Path.Value?.ToLower().Contains("/auth") == true;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MiDAS Fitness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="bg-gray-100">
+    <header>
+        @if (!hideNavbar)
+        {
+            <nav class="bg-red-600">
+                <div class="container mx-auto flex items-center justify-between py-4 px-4">
+                    <!-- Logo -->
+                    <a class="flex items-center space-x-2" asp-area="" asp-controller="Home" asp-action="Index">
+                        <img src="~/images/gym logo.png" alt="MiDAS Fitness" class="h-10 w-10 rounded-full" />
+                        <span class="text-white font-bold text-2xl tracking-wide">MiDAS FITNESS</span>
+                    </a>
+
+                    <!-- Hamburger Button -->
+                    <button class="md:hidden text-white focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+
+                    <!-- Desktop Menu - Centered with proper alignment -->
+                    <div class="hidden md:flex flex-1 justify-center">
+                        <ul class="flex space-x-8 items-center">
+                            @{
+                                string currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+                                string currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+                            }
+                            <li class="@(currentController == "Home" && currentAction == "Index" ? "border-b-2 border-yellow-400" : "")">
+                                <a class="text-white text-lg font-medium hover:underline py-2 block" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="@(currentController == "Home" && currentAction == "About" ? "border-b-2 border-yellow-400" : "")">
+                                <a class="text-white text-lg font-medium hover:underline py-2 block" asp-controller="Home" asp-action="About">About</a>
+                            </li>
+                            <li class="@(currentController == "Membership" && currentAction == "Index" ? "border-b-2 border-yellow-400" : "")">
+                                <a class="text-white text-lg font-medium hover:underline py-2 block" asp-controller="Membership" asp-action="Index">Membership</a>
+                            </li>
+                            <li class="@(currentController == "Article" && currentAction == "Index" ? "border-b-2 border-yellow-400" : "")">
+                                <a class="text-white text-lg font-medium hover:underline py-2 block" asp-controller="Article" asp-action="Index">Article</a>
+                            </li>
+                            <li class="@(currentController == "Blog" && currentAction == "Index" ? "border-b-2 border-yellow-400" : "")">
+                                <a class="text-white text-lg font-medium hover:underline py-2 block" asp-controller="Blog" asp-action="Index">Blog</a>
+                            </li>
+                            <li class="@(currentController == "Home" && currentAction == "Contact" ? "border-b-2 border-yellow-400" : "")">
+                                <a class="text-white text-lg font-medium hover:underline py-2 block" asp-controller="Home" asp-action="Contact">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- User Menu / Get Started Button -->
+                    <div class="hidden md:flex items-center space-x-4">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="text-white">Welcome, @User.FindFirst("FirstName")?.Value!</span>
+                            <form asp-controller="Auth" asp-action="Logout" method="post" class="inline">
+                                <button type="submit" class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">
+                                    Logout
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-6 rounded-lg transition" asp-controller="Membership" asp-action="Index">GET STARTED</a>
+                        }
+                    </div>
+                </div>
+
+                <!-- Mobile Menu -->
+                <div class="md:hidden hidden px-4 pb-4" id="mobile-menu">
+                    <ul class="flex flex-col space-y-2">
+                        <li>
+                            <a class="text-white text-lg font-medium block py-2" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li>
+                            <a class="text-white text-lg font-medium block py-2" asp-controller="Home" asp-action="About">About</a>
+                        </li>
+                        <li>
+                            <a class="text-white text-lg font-medium block py-2" asp-controller="Membership" asp-action="Index">Membership</a>
+                        </li>
+                        <li>
+                            <a class="text-white text-lg font-medium block py-2" asp-controller="Article" asp-action="Index">Article</a>
+                        </li>
+                        <li>
+                            <a class="text-white text-lg font-medium block py-2" asp-controller="Blog" asp-action="Index">Blog</a>
+                        </li>
+                        <li>
+                            <a class="text-white text-lg font-medium block py-2" asp-controller="Home" asp-action="Contact">Contact</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li>
+                                <span class="text-white block py-2">Welcome, @User.FindFirst("FirstName")?.Value!</span>
+                            </li>
+                            <li>
+                                <form asp-controller="Auth" asp-action="Logout" method="post" class="inline">
+                                    <button type="submit" class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-6 rounded-lg transition block text-center mt-2 w-full">
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <a class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-6 rounded-lg transition block text-center mt-2" asp-controller="Membership" asp-action="Index">GET STARTED</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </nav>
+        }
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="border-t bg-black text-white py-8 mt-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- About Section -->
+                <div>
+                    <h5 class="text-xl font-bold mb-4">MiDAS Fitness</h5>
+                    <p class="mb-4 text-gray-300">Get your body in shape with MiDAS Fitness. Your results just got easier.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" title="Facebook" class="hover:text-yellow-400 transition-colors"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" title="Twitter" class="hover:text-yellow-400 transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" title="Instagram" class="hover:text-yellow-400 transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" title="YouTube" class="hover:text-yellow-400 transition-colors"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="text-xl font-bold mb-4">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a class="text-gray-300 hover:text-yellow-400 transition-colors" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a class="text-gray-300 hover:text-yellow-400 transition-colors" asp-controller="Home" asp-action="About">About</a></li>
+                        <li><a class="text-gray-300 hover:text-yellow-400 transition-colors" asp-controller="Membership" asp-action="Index">Membership</a></li>
+                        <li><a class="text-gray-300 hover:text-yellow-400 transition-colors" asp-controller="Article" asp-action="Index">Article</a></li>
+                        <li><a class="text-gray-300 hover:text-yellow-400 transition-colors" asp-controller="Blog" asp-action="Index">Blog</a></li>
+                        <li><a class="text-gray-300 hover:text-yellow-400 transition-colors" asp-controller="Home" asp-action="Contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Our Locations -->
+                <div>
+                    <h5 class="text-xl font-bold mb-4">
+                        <i class="fas fa-map-marker-alt text-yellow-400 mr-2"></i>Our Locations
+                    </h5>
+                    <div class="space-y-3">
+                        <div class="text-gray-300">
+                            <p class="font-semibold text-white">Akala Branch</p>
+                            <p class="text-sm">123 Akala Road, Ibadan</p>
+                            <p class="text-sm">Oyo State, Nigeria</p>
+                        </div>
+                        <div class="text-gray-300">
+                            <p class="font-semibold text-white">Bodija Branch</p>
+                            <p class="text-sm">456 Bodija Estate, Ibadan</p>
+                            <p class="text-sm">Oyo State, Nigeria</p>
+                        </div>
+                        <div class="text-gray-300">
+                            <p class="font-semibold text-white">Lagos Branch</p>
+                            <p class="text-sm">789 Victoria Island, Lagos</p>
+                            <p class="text-sm">Lagos State, Nigeria</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="text-xl font-bold mb-4">Contact Info</h5>
+                    <div class="space-y-3">
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-phone text-yellow-400 mr-3"></i>
+                            <div>
+                                <p class="font-semibold text-white">Phone</p>
+                                <p>+234 9013024411</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-envelope text-yellow-400 mr-3"></i>
+                            <div class="break-all">
+                                <p class="font-semibold text-white">Email</p>
+                                <p>Fadahunsimalik9@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fab fa-whatsapp text-yellow-400 mr-3"></i>
+                            <div>
+                                <p class="font-semibold text-white">WhatsApp</p>
+                                <p>+234 9013024411</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-clock text-yellow-400 mr-3"></i>
+                            <div>
+                                <p class="font-semibold text-white">Hours</p>
+                                <p>Mon-Sat: 5AM-10PM</p>
+                                <p>Sunday: 7AM-8PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 mt-8 pt-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-center md:text-left mb-4 md:mb-0">
+                        <p class="text-gray-300">&copy; 2023 MiDAS Fitness. All rights reserved.</p>
+                    </div>
+                    <div class="flex space-x-6">
+                        <a class="text-gray-300 hover:text-yellow-400 transition-colors" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+                        <a class="text-gray-300 hover:text-yellow-400 transition-colors" href="#">Terms of Service</a>
+                        <a class="text-gray-300 hover:text-yellow-400 transition-colors" href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

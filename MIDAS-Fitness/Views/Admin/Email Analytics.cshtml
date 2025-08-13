@@ -1,0 +1,82 @@
+﻿@model MIDAS_Fitness.Services.EmailTrackingStatistics
+
+@{
+    ViewData["Title"] = "Email Analytics";
+}
+
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-6">Email Analytics</h1>
+
+    <div class="mb-6">
+        <form method="get" class="flex flex-wrap gap-4 items-end">
+            <div>
+                <label for="emailType" class="block text-sm font-medium text-gray-700 mb-1">Email Type</label>
+                <select id="emailType" name="emailType" class="border rounded px-3 py-2">
+                    <option value="terms_acceptance" selected="@(ViewBag.EmailType == "terms_acceptance")">Terms Acceptance</option>
+                    <option value="payment_confirmation" selected="@(ViewBag.EmailType == "payment_confirmation")">Payment Confirmation</option>
+                    <option value="welcome" selected="@(ViewBag.EmailType == "welcome")">Welcome</option>
+                    <option value="general" selected="@(ViewBag.EmailType == "general")">General</option>
+                </select>
+            </div>
+            <div>
+                <label for="days" class="block text-sm font-medium text-gray-700 mb-1">Time Period</label>
+                <select id="days" name="days" class="border rounded px-3 py-2">
+                    <option value="7" selected="@(ViewBag.Days == 7)">Last 7 days</option>
+                    <option value="30" selected="@(ViewBag.Days == 30)">Last 30 days</option>
+                    <option value="90" selected="@(ViewBag.Days == 90)">Last 90 days</option>
+                </select>
+            </div>
+            <div>
+                <button type="submit" class="bg-black text-white px-4 py-2 rounded">Apply Filters</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold mb-2">Open Rate</h2>
+            <p class="text-4xl font-bold">@(Model.OpenRate.ToString("P1"))</p>
+            <p class="text-sm text-gray-500">@Model.UniqueOpens unique opens out of @Model.TotalEmails emails</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold mb-2">Click Rate</h2>
+            <p class="text-4xl font-bold">@(Model.ClickRate.ToString("P1"))</p>
+            <p class="text-sm text-gray-500">@Model.UniqueClicks unique clicks out of @Model.TotalEmails emails</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold mb-2">Click-to-Open Rate</h2>
+            <p class="text-4xl font-bold">@(Model.ClickToOpenRate.ToString("P1"))</p>
+            <p class="text-sm text-gray-500">@Model.UniqueClicks unique clicks out of @Model.UniqueOpens opens</p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold mb-4">Summary</h2>
+        <table class="w-full">
+            <tbody>
+                <tr class="border-b">
+                    <td class="py-2 font-medium">Email Type</td>
+                    <td class="py-2">@Model.EmailType</td>
+                </tr>
+                <tr class="border-b">
+                    <td class="py-2 font-medium">Date Range</td>
+                    <td class="py-2">@Model.StartDate.ToString("MMM d, yyyy") - @Model.EndDate.ToString("MMM d, yyyy")</td>
+                </tr>
+                <tr class="border-b">
+                    <td class="py-2 font-medium">Total Emails</td>
+                    <td class="py-2">@Model.TotalEmails</td>
+                </tr>
+                <tr class="border-b">
+                    <td class="py-2 font-medium">Total Opens</td>
+                    <td class="py-2">@Model.TotalOpens (@Model.UniqueOpens unique)</td>
+                </tr>
+                <tr>
+                    <td class="py-2 font-medium">Total Clicks</td>
+                    <td class="py-2">@Model.TotalClicks (@Model.UniqueClicks unique)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

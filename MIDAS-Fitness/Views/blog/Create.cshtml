@@ -1,0 +1,92 @@
+﻿@model MIDAS_Fitness.Models.BlogPost
+@{
+    ViewData["Title"] = "Create Blog Post - MiDAS Fitness";
+}
+
+<div class="min-h-screen bg-gray-50 py-12">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-center mb-8">Create New Blog Post</h1>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+                        <strong class="font-bold">Success!</strong>
+                        <span class="block sm:inline">@TempData["SuccessMessage"]</span>
+                    </div>
+            }
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label asp-for="Title" class="block text-sm font-medium text-gray-700 mb-2">
+                            Title <span class="text-red-500">*</span>
+                        </label>
+                        <input asp-for="Title" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                        <span asp-validation-for="Title" class="text-red-500 text-sm"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Author" class="block text-sm font-medium text-gray-700 mb-2">
+                            Author <span class="text-red-500">*</span>
+                        </label>
+                        <input asp-for="Author" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                        <span asp-validation-for="Author" class="text-red-500 text-sm"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label asp-for="Subtitle" class="block text-sm font-medium text-gray-700 mb-2">
+                        Subtitle <span class="text-red-500">*</span>
+                    </label>
+                    <input asp-for="Subtitle" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                    <span asp-validation-for="Subtitle" class="text-red-500 text-sm"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Category" class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <select asp-for="Category" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Fitness">Fitness</option>
+                        <option value="Nutrition">Nutrition</option>
+                        <option value="Training">Training</option>
+                        <option value="Wellness">Wellness</option>
+                        <option value="Equipment">Equipment</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="imageFile" class="block text-sm font-medium text-gray-700 mb-2">Featured Image</label>
+                    <input type="file" id="imageFile" name="imageFile" accept="image/*" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+
+                <div>
+                    <label asp-for="Content" class="block text-sm font-medium text-gray-700 mb-2">
+                        Content <span class="text-red-500">*</span>
+                    </label>
+                    <textarea asp-for="Content" rows="15" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Write your blog content here..." required></textarea>
+                    <span asp-validation-for="Content" class="text-red-500 text-sm"></span>
+                </div>
+
+                <div class="flex items-center">
+                    <input asp-for="IsPublished" type="checkbox" class="mr-2" checked />
+                    <label asp-for="IsPublished" class="text-sm font-medium text-gray-700">Publish immediately</label>
+                </div>
+
+                <div class="flex justify-between gap-4">
+                    <a href="@Url.Action("Index")" class="px-6 py-3 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </a>
+                    <button type="submit" class="px-6 py-3 bg-black text-white rounded-lg font-medium hover:bg-gray-800 transition-colors">
+                        Create Post
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
